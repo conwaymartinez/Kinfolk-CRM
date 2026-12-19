@@ -155,6 +155,55 @@ A touch is append-only: `{touch_id, date, person_id, person, next_step, project}
 
 `{id, company, industry, hint, source, list, project, status: to_research|found|not_fit, personId, skippedAt, createdAt}`
 
+## Focus areas and pipeline coverage (agreed 19 Dec 2026; not built yet)
+
+**The CRM has to reflect where we're focused, and every focus project needs enough pipeline to hit its unit plan.** This section is the brief. Nothing here is coded yet: don't build it until asked, but don't make changes that work against it.
+
+Figures (prices, sales target, units per project) are kept out of this public repo. They live in the "Simple Sales CRM" project docs: `claude/sales-forecast-2027.md` (the unit plan, with a link to the live forecast Sheet) and `claude/market-sizing-and-prioritization.md` (why these areas). Ask for them rather than guessing, and never commit them here.
+
+### Focus areas
+
+| Segment | Focus | Projects |
+|---|---|---|
+| Horizontal | Vermosa (main focus) | Crescent Grove, The Courtyards |
+| | Golf | Ayala Greenfield Estates, Anvaya Cove lots |
+| | Nuvali | Enara, Arcilo |
+| Vertical | Golf (main focus) | Anvaya Cove Searidge |
+| | Parklinks | Parklinks North & South |
+| Special | One unit a year | Any special-inventory project |
+
+Each focus project has a unit plan in the forecast doc. Not in focus for now: Gardencourt, Arbor Lanes, Lanewood Hills, Miravera. People on them stay in the CRM; they just carry no unit target.
+
+### Project tags must match the focus
+
+A person's `project` (and every touch's `project`) comes from the sheet's **Projects** tab. Today it holds GCR, PNST, AC, EN, AGE, which doesn't cover the focus. The tab should list one code per focus project, for example:
+
+| Code | Project |
+|---|---|
+| CGV | Crescent Grove at Vermosa |
+| CYD | The Courtyards at Vermosa |
+| AGE | Ayala Greenfield Estates |
+| ACL | Anvaya Cove lots |
+| ACS | Anvaya Cove Searidge (today's AC, if AC meant Searidge) |
+| EN | Enara at Nuvali |
+| ARC | Arcilo at Nuvali |
+| PNST | Parklinks North & South |
+| SPC | Special inventory (name the project in the next step) |
+
+The codes are a proposal: confirm them, and what GCR and AC mean today, before renaming anything. Adding rows to the Projects tab needs no code; Kinfolk already reads it. Renaming a code doesn't rewrite old touches, so map old codes rather than editing history.
+
+### Sufficient pipeline per project
+
+Pipeline = engaged people (Discovery, Proposal, Negotiation) tagged with that project. Marketing, Prospect, Won, Lost and Unqualified don't count. Someone in Calls still counts at their stage.
+
+Proposed rule, until conversion data says otherwise: **at least 3 engaged people per planned unit, with at least 1 of them in Proposal or Negotiation.** A project with no planned units needs no pipeline, but its focus area still needs one of its projects covered.
+
+When this is built, it should:
+- show each focus project's engaged count against its need, with Proposal+ called out separately, and flag the projects that are short;
+- treat a missing project tag on an engaged person as a gap to fix (everyone engaged should carry one);
+- read the unit plan from the sheet (e.g. a units column on the Projects tab) rather than hard-coding it, so a new forecast needs no deploy and no figures land in this repo;
+- respect the existing model: stage stays the only marker, coverage is derived and never stored.
+
 ## Keyboard
 
 Shortcuts are ignored while typing, while a modal is open (except `Esc`), or when a modifier key is held.
