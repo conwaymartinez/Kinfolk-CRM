@@ -179,7 +179,7 @@ const KEYS = [
   ['Calls', [['1 2 3 4', '', 'Connected / No answer / Voicemail / Call back'], ['Enter', '', 'Save & next call'], ['S', '', 'Skip for now'],
     ['↑ ↓', 'J K', 'Pick from the list'], ['X', '', 'Back to Follow up without a call'], ['C', '', 'On Follow up: book a call for the selected card']]],
   ['Research (Leads)', [['Enter', '', 'Save prospect'], ['S', '', "Can't find anyone yet"], ['X', '', 'Not a fit'], ['L', '', 'Log a find']]],
-  ['Anywhere', [['G', 'then F C M G L', 'Go to Follow up / Calls / Marketing / Gifts / Leads'], ['N', '', 'Add a person'], ['?', '', 'This list']]],
+  ['Anywhere', [['G', 'then H F C M G L', 'Go to Home / Follow up / Calls / Marketing / Gifts / Leads'], ['N', '', 'Add a person'], ['?', '', 'This list']]],
 ];
 
 function keysModal() {

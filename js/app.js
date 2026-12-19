@@ -5,6 +5,7 @@ import { state } from './store.js';
 import { startSync, connect, disconnect, pull, syncLabel } from './sync.js';
 import { emptyFind } from './views/research.js';
 import { renderMarketing } from './views/marketing.js';
+import { renderHome } from './views/home.js';
 import { renderGifts } from './views/gifts.js';
 import { renderFollowUp, sortedRows } from './views/followup.js';
 import { renderSources, PAGE } from './views/sources.js';
@@ -40,7 +41,8 @@ function rail() {
       ${icon(ic, 18)}<span class="rail-label">${label}</span>${extra || ''}</a>`;
   return html`
     <nav class="rail" aria-label="Main">
-      <a href="#/follow-up" class="ws" aria-label="Kinfolk home"><span class="logo">K</span><span class="ws-text"><strong>Kinfolk</strong><span>Sales CRM</span></span></a>
+      <a href="#/home" class="ws" aria-label="Kinfolk home"><span class="logo">K</span><span class="ws-text"><strong>Kinfolk</strong><span>Sales CRM</span></span></a>
+      ${item('home', '#/home', 'Home', 'home')}
       ${item('follow-up', '#/follow-up', 'Follow up', 'clock', html`${n(dueToday, 'Due today')}${red(late, 'late')}`)}
       ${item('calls', '#/calls', 'Calls', 'phone', html`${n(callsLeft, 'Left today')}${red(book.missed.length, 'missed')}`)}
       ${item('marketing', '#/marketing', 'Marketing', 'send', html`${n(mkt.due - mkt.overdue, 'Due today')}${red(mkt.overdue, 'overdue')}`)}
@@ -61,6 +63,7 @@ function rail() {
 }
 
 function view() {
+  if (state.ui.route === 'home') return renderHome();
   if (state.ui.route === 'follow-up') return renderFollowUp();
   if (state.ui.route === 'sources') return renderSources();
   if (state.ui.route === 'calls') return renderCalls();
@@ -123,7 +126,8 @@ function route() {
   else if (h.startsWith('calls')) state.ui.route = 'calls';
   else if (h.startsWith('marketing')) state.ui.route = 'marketing';
   else if (h.startsWith('gifts')) state.ui.route = 'gifts';
-  else { state.ui.route = 'follow-up'; state.ui.followView = 'pipeline'; } // home (old #/today links land here too)
+  else if (h.startsWith('today')) { state.ui.route = 'follow-up'; state.ui.followView = 'pipeline'; } // old #/today links
+  else state.ui.route = 'home'; // #/ and #/home
   state.ui.selectedId = state.ui.route === 'follow-up' ? state.ui.selectedId : null;
   clearMulti();
   Object.assign(state.ui.pool, { picked: [], anchor: null });
@@ -697,6 +701,7 @@ document.addEventListener('keydown', (e) => {
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if (gPending && Date.now() - gPending < 1200) {
     gPending = 0;
+    if (k === 'h') return go('#/home');
     if (k === 'f' || k === 't') return go('#/follow-up');
     if (k === 'c') return go('#/calls');
     if (k === 'm') return go('#/marketing');
