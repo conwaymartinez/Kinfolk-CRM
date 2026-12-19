@@ -176,21 +176,24 @@ Each focus project has a unit plan in the forecast doc. Not in focus for now: Ga
 
 ### Project tags must match the focus
 
-A person's `project` (and every touch's `project`) comes from the sheet's **Projects** tab. Today it holds GCR, PNST, AC, EN, AGE, which doesn't cover the focus. The tab should list one code per focus project, for example:
+A person's `project` (and every touch's `project`) comes from the sheet's **Projects** tab. The codes (confirmed 19 Dec 2026):
 
-| Code | Project |
-|---|---|
-| CGV | Crescent Grove at Vermosa |
-| CYD | The Courtyards at Vermosa |
-| AGE | Ayala Greenfield Estates |
-| ACL | Anvaya Cove lots |
-| ACS | Anvaya Cove Searidge (today's AC, if AC meant Searidge) |
-| EN | Enara at Nuvali |
-| ARC | Arcilo at Nuvali |
-| PNST | Parklinks North & South |
-| SPC | Special inventory (name the project in the next step) |
+| Code | Project | In focus |
+|---|---|---|
+| CGV | Crescent Grove at Vermosa | Yes |
+| CYD | The Courtyards at Vermosa | Yes |
+| AGE | Ayala Greenfield Estates | Yes |
+| ACL | Anvaya Cove lots | Yes |
+| ACS | Anvaya Cove Searidge | Yes |
+| EN | Enara at Nuvali | Yes |
+| ARC | Arcilo at Nuvali | Yes |
+| PNST | Parklinks North & South | Yes |
+| SPC | Special inventory (name the project in the next step) | Yes |
+| GCR | Gardencourt Residences | No |
 
-The codes are a proposal: confirm them, and what GCR and AC mean today, before renaming anything. Adding rows to the Projects tab needs no code; Kinfolk already reads it. Renaming a code doesn't rewrite old touches, so map old codes rather than editing history.
+AC (Anvaya Cove) is retired: it's split into ACL and ACS. Old touches keep AC, since touches are append-only; read AC as "Anvaya Cove, lots or Searidge not known". People still tagged AC should be re-tagged ACL or ACS by hand.
+
+Adding or changing rows on the Projects tab needs no code; Kinfolk already reads it.
 
 ### Sufficient pipeline per project
 
