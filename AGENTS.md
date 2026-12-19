@@ -13,7 +13,7 @@ There is no build step: native ES modules, plain CSS, no dependencies. GitHub Pa
 | `js/store.js` | State, persistence, sheet mapping, derived data, **every action that changes data** |
 | `js/sync.js` | Sheet transport: outbox, flush, pull, connect/disconnect |
 | `js/ui.js` | `html` tagged template (escapes by default), icons, time helpers |
-| `js/views/*.js` | `followup` (board + spreadsheet), `calls`, `marketing`, `gifts`, `sources` (the Leads page), `research` (Leads › Research), `modals` — pure functions returning HTML |
+| `js/views/*.js` | `home` (the learnings), `followup` (board + spreadsheet), `calls`, `marketing`, `gifts`, `sources` (the Leads page), `research` (Leads › Research), `modals` — pure functions returning HTML |
 | `apps-script/Code.gs` | The sheet bridge (v9) |
 
 Rendering is `root.innerHTML = view()` after every change. Focus and text selection are restored by `id` or `data-bind`.
@@ -28,7 +28,7 @@ Keep it small. Prefer extending these patterns over adding a framework or a depe
 
 **Sort by action, not by stage** (agreed 26 Nov 2026). Stage is the record (how close a deal is); the page someone shows up on is what to *do* with them. Each person has one action at a time; a gift is the exception (a tag on top).
 
-Pages, in the sidebar: **Follow up (home) · Calls · Marketing · Gifts · Leads**. There is no Today page: `#/` and old `#/today` links open Follow up. Each sidebar item carries a **grey number** (waiting today) and a **red badge** (overdue):
+Pages, in the sidebar: **Home · Follow up · Calls · Marketing · Gifts · Leads**. `#/` and `#/home` open Home; old `#/today` links open Follow up. Each sidebar item (except Home) carries a **grey number** (waiting today) and a **red badge** (overdue):
 
 | Page | Grey | Red |
 |---|---|---|
@@ -37,6 +37,8 @@ Pages, in the sidebar: **Follow up (home) · Calls · Marketing · Gifts · Lead
 | Marketing | updates due today | updates overdue (due before today) |
 | Gifts | to give within 7 days | past their day |
 | Leads | people to warm up | — |
+
+**Home** (route `#/home`, also `#/`; `views/home.js`, added 19 Dec 2026): a one-screen reminder of the learnings to date (1 Dec 2026). The headline (earn trust over time, convert it with leverage), then the seven learnings grouped into three funnel phases with arrows between them: **1 Find the right people** (Marketing: Filter the room, HNIs hide), **2 Earn their trust** (Discovery: Trust before property, Seven skills, Investment + home), **3 Convert with leverage** (Proposal → Negotiation: Funnel leaks twice, Leverage closes with the 2%-in-30-days rule). Each phase is underlined in its stage colour. Below: the **Next: Inventory-led** strip and the client-led → inventory-led table. The header shows the live late count and calls left (links) and a Follow up button. The copy is static in `home.js`; edit it there.
 
 **Marketing** (route `#/marketing`, `views/marketing.js`): people who only get updates, sent as a weekly batch.
 - Who (`onMarketing`): everyone at stage Marketing (not in Calls), plus Won clients with `keepUpdated` (the "Keep sending updates" box in the record when the stage is Won, or the page's "Past client" menu). "→ Marketing" in Leads calls `toMarketing` (Won → `keepUpdated`, anyone else → stage Marketing).
@@ -158,7 +160,7 @@ A touch is append-only: `{touch_id, date, person_id, person, next_step, project}
 Shortcuts are ignored while typing, while a modal is open (except `Esc`), or when a modifier key is held.
 
 - **Calls:** `1`–`4` outcome (Connected, No answer, Voicemail, Call back), `Enter` save & next, `S` skip, `↑`/`↓` or `J`/`K` pick from the list, `X` back to Follow up, `E` open the record. On Follow up, `C` books a call for the selected card.
-- **Anywhere:** `G` then `F`/`C`/`M`/`G`/`L` switches page (Follow up, Calls, Marketing, Gifts, Leads; `T` → Follow up, `S` → Leads), `N`/`Q` adds a person, `?` shows the help.
+- **Anywhere:** `G` then `H`/`F`/`C`/`M`/`G`/`L` switches page (Home, Follow up, Calls, Marketing, Gifts, Leads; `T` → Follow up, `S` → Leads), `N`/`Q` adds a person, `?` shows the help.
 - **Leads › Research:** `S` skips, `X` marks not a fit, `L` logs a find, `Enter` saves.
 - **Leads:** `F` or `/` jumps to search.
 - **Follow up:**
